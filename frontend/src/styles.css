@@ -1,0 +1,27 @@
+:root {
+  --verde-grupo3: #1e7e34;
+  --verde-claro: #28a745;
+  --amarillo-grupo3: #ffc107;
+  --blanco-grupo3: #ffffff;
+  --gris-fondo: #f4f6f9;
+  --texto-oscuro: #212529;
+}
+
+body {
+  background-color: var(--gris-fondo);
+  color: var(--texto-oscuro);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.bg-grupo3-verde { background-color: var(--verde-grupo3) !important; color: var(--blanco-grupo3); }
+.bg-grupo3-amarillo { background-color: var(--amarillo-grupo3) !important; color: var(--texto-oscuro); }
+.text-grupo3-verde { color: var(--verde-grupo3) !important; }
+.btn-grupo3 {
+  background-color: var(--verde-grupo3);
+  color: white;
+  border: none;
+}
+.btn-grupo3:hover {
+  background-color: var(--verde-claro);
+  color: white;
+}

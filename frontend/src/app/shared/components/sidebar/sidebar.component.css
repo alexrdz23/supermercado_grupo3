@@ -1,0 +1,13 @@
+.sidebar {
+  width: 250px;
+  min-height: calc(100vh - 56px);
+}
+.active-grupo3 {
+  background-color: var(--verde-grupo3) !important;
+  color: white !important;
+  font-weight: bold;
+}
+.nav-link:hover:not(.active-grupo3) {
+  background-color: #f8f9fa;
+  color: var(--verde-claro) !important;
+}

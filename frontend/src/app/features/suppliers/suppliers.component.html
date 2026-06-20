@@ -1,0 +1,87 @@
+<app-navbar></app-navbar>
+
+<div class="d-flex">
+  <app-sidebar></app-sidebar>
+
+  <main class="flex-grow-1 p-4">
+    <div class="container-fluid bg-white p-4 rounded shadow-sm">
+      
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+          <h2 class="fw-bold text-grupo3-verde m-0">Directorio de Proveedores</h2>
+          <small class="text-muted">Gestión de cadenas de suministro y contactos externos</small>
+        </div>
+        <button (click)="abrirCrear()" class="btn btn-grupo3 fw-bold shadow-sm">
+          <i class="bi bi-truck me-1"></i> Registrar Proveedor
+        </button>
+      </div>
+
+      <div *ngIf="errorMensaje" class="alert alert-warning alert-dismissible fade show" role="alert">
+        {{ errorMensaje }}
+        <button type="button" class="btn-close" (click)="errorMensaje = null"></button>
+      </div>
+
+      <div *ngIf="mostrarFormulario" class="card bg-light mb-4 border-0 shadow-sm">
+        <div class="card-header bg-grupo3-amarillo fw-bold text-dark">
+          {{ editandoId ? 'Modificar Información de Proveedor' : 'Añadir Proveedor de Suministros' }}
+        </div>
+        <div class="card-body">
+          <form [formGroup]="supplierForm" (ngSubmit)="guardar()" class="row g-3">
+            <div class="col-md-4">
+              <label class="form-label small fw-bold">Razón Social / Nombre</label>
+              <input type="text" formControlName="nombre" class="form-control" placeholder="Distribuidora S.A.">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label small fw-bold">Persona de Contacto</label>
+              <input type="text" formControlName="contacto" class="form-control" placeholder="Nombre del agente">
+            </div>
+            <div class="col-md-2">
+              <label class="form-label small fw-bold">Teléfono fijo/celular</label>
+              <input type="text" formControlName="telefono" class="form-control" placeholder="+504 2222-0000">
+            </div>
+            <div class="col-md-2">
+              <label class="form-label small fw-bold">Correo Electrónico</label>
+              <input type="email" formControlName="email" class="form-control" placeholder="ventas@empresa.com">
+            </div>
+            <div class="col-12 d-flex justify-content-end gap-2 mt-3">
+              <button type="button" class="btn btn-secondary btn-sm px-3" (click)="mostrarFormulario = false">Cancelar</button>
+              <button type="submit" [disabled]="supplierForm.invalid" class="btn btn-grupo3 btn-sm px-4 fw-bold">Guardar Proveedor</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="table-responsive">
+        <table class="table table-hover align-middle">
+          <thead class="table-light">
+            <tr>
+              <th>Compañía</th>
+              <th>Contacto</th>
+              <th>Teléfono</th>
+              <th>Correo Electrónico</th>
+              <th class="text-center">Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let s of proveedores()">
+              <td class="fw-bold text-grupo3-verde">{{ s.nombre }}</td>
+              <td>{{ s.contacto }}</td>
+              <td>{{ s.telefono }}</td>
+              <td>{{ s.correo }}</td>
+              <td class="text-center">
+                <div class="btn-group btn-group-sm">
+                  <button (click)="abrirEditar(s)" class="btn btn-outline-primary">Editar</button>
+                  <button *ngIf="s.id" (click)="eliminar(s.id)" class="btn btn-outline-danger">Eliminar</button>
+                </div>
+              </td>
+            </tr>
+            <tr *ngIf="proveedores().length === 0">
+              <td colspan="5" class="text-center py-4 text-muted">No se registran proveedores aún.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </main>
+</div>

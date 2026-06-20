@@ -1,0 +1,39 @@
+<div class="container d-flex justify-content-center align-items-center min-vh-100">
+  <div class="card shadow-lg" style="max-width: 450px; width: 100%; border-radius: 15px;">
+    
+    <div class="bg-grupo3-verde text-center py-4 text-white" style="border-top-left-radius: 15px; border-top-right-radius: 15px;">
+      <h3 class="m-0 fw-bold">SUPERMERCADO</h3>
+      <small class="text-warning fw-semibold">Gestión de Inventario & Compras</small>
+    </div>
+
+    <div class="card-body p-4 bg-white">
+      <h5 class="text-center mb-4 text-secondary">Iniciar Sesión</h5>
+
+      <div *ngIf="errorMensaje" class="alert alert-warning text-center py-2 small" role="alert">
+        {{ errorMensaje }}
+      </div>
+
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+        <div class="mb-3">
+          <label class="form-label small fw-bold">Correo Electrónico</label>
+          <input type="email" formControlName="email" class="form-control" placeholder="usuario@supermercado.com"
+                 [ngClass]="{'is-invalid': loginForm.get('email')?.touched && loginForm.get('email')?.invalid}">
+        </div>
+
+        <div class="mb-4">
+          <label class="form-label small fw-bold">Contraseña</label>
+          <input type="password" formControlName="password" class="form-control" placeholder="••••••••"
+                 [ngClass]="{'is-invalid': loginForm.get('password')?.touched && loginForm.get('password')?.invalid}">
+        </div>
+
+        <button type="submit" [disabled]="loginForm.invalid || cargando" class="btn btn-grupo3 w-100 fw-bold py-2 shadow-sm">
+          {{ cargando ? 'Verificando...' : 'Ingresar al Sistema' }}
+        </button>
+      </form>
+    </div>
+    
+    <div class="bg-grupo3-amarillo text-center py-2" style="border-bottom-left-radius: 15px; border-bottom-right-radius: 15px;">
+      <span class="text-dark small fw-bold">Proyecto de Investigación Aplicada - Grupo 3</span>
+    </div>
+  </div>
+</div>

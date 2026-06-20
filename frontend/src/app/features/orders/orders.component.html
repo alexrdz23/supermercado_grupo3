@@ -1,0 +1,120 @@
+<app-navbar></app-navbar>
+
+<div class="d-flex">
+  <app-sidebar></app-sidebar>
+
+  <main class="flex-grow-1 p-4">
+    <div class="container-fluid bg-white p-4 rounded shadow-sm">
+      <h2 class="fw-bold text-success mb-3">Órdenes de Abastecimiento</h2>
+      <p class="text-muted">Generación de pedidos de compra a proveedores externos.</p>
+      <hr>
+
+      @if (productosAgregados().length === 0) {
+        <div class="alert alert-warning alert-dismissible fade show" role="alert">
+          <strong>Atención:</strong> Debe agregar al menos un producto a la orden antes de emitir el pedido.
+        </div>
+      }
+
+      <div class="card p-4 bg-light shadow-sm mb-4">
+        <h5 class="fw-bold text-dark mb-3">Emitir Nueva Orden de Compra</h5>
+        
+        <form [formGroup]="ordenForm" (ngSubmit)="emitirOrden()">
+          <div class="row g-3">
+            <div class="col-md-3">
+              <label class="form-label fw-bold">N° de Orden</label>
+              <input type="text" formControlName="num_orden" class="form-control" readonly>
+            </div>
+
+            <div class="col-md-3">
+              <label class="form-label fw-bold">Seleccionar Proveedor</label>
+              <select formControlName="id_proveedor" class="form-select">
+                <option value="">Seleccione...</option>
+                @for (prov of proveedores(); track prov.id) {
+                  <option [value]="prov.id">{{ prov.nombre }}</option>
+                }
+              </select>
+            </div>
+
+            <div class="col-md-3">
+              <label class="form-label fw-bold">Fecha de Emisión</label>
+              <input type="date" formControlName="fecha_emision" class="form-control">
+            </div>
+
+            <div class="col-md-3">
+              <label class="form-label fw-bold">Monto Total Estimado (L.)</label>
+              <input type="number" [value]="calcularTotal()" class="form-control" readonly>
+            </div>
+          </div>
+
+          <hr class="my-4">
+
+          <h6 class="fw-bold text-secondary mb-3">Añadir Artículos al Detalle</h6>
+          <div class="row g-3 align-items-end mb-3 bg-white p-3 rounded border">
+            <div class="col-md-5">
+              <label class="form-label small fw-bold">Producto</label>
+              <select #prodSelect class="form-select">
+                <option value="">Seleccione un producto...</option>
+                @for (prod of productosDisponibles(); track prod.id) {
+                  <option [value]="prod.id">{{ prod.nombre }} (L. {{ prod.precio }})</option>
+                }
+              </select>
+            </div>
+            
+            <div class="col-md-3">
+              <label class="form-label small fw-bold">Cantidad</label>
+              <input type="number" #prodCant class="form-control" value="1" min="1">
+            </div>
+
+            <div class="col-md-4">
+              <button type="button" class="btn btn-dark w-100" 
+                      (click)="agregarProductoDetalle(prodSelect.value, prodCant.value); prodSelect.value=''; prodCant.value='1'">
+                + Agregar a la Lista
+              </button>
+            </div>
+          </div>
+
+          <div class="table-responsive mb-4">
+            <table class="table table-sm table-bordered align-middle">
+              <thead class="table-secondary">
+                <tr>
+                  <th>Producto</th>
+                  <th class="text-center" style="width: 150px;">Cantidad</th>
+                  <th class="text-end" style="width: 150px;">Precio Unitario</th>
+                  <th class="text-end" style="width: 150px;">Subtotal</th>
+                  <th class="text-center" style="width: 100px;">Acción</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (item of productosAgregados(); track item.id_producto; let i = $index) {
+                  <tr>
+                    <td>{{ item.nombre }}</td>
+                    <td class="text-center">{{ item.cantidad }}</td>
+                    <td class="text-end">L. {{ item.precio }}</td>
+                    <td class="text-end">L. {{ item.cantidad * item.precio }}</td>
+                    <td class="text-center">
+                      <button type="button" class="btn btn-danger btn-sm" (click)="removerProductoDetalle(i)">
+                        Quitar
+                      </button>
+                    </td>
+                  </tr>
+                } @empty {
+                  <tr>
+                    <td colspan="5" class="text-center text-muted py-3">Ningún producto añadido a esta orden todavía.</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+
+          <div class="d-flex justify-content-end gap-2">
+            <button type="button" class="btn btn-secondary px-4">Cancelar</button>
+            <button type="submit" class="btn btn-success px-4" [disabled]="productosAgregados().length === 0 || ordenForm.invalid">
+              Emitir Pedido
+            </button>
+          </div>
+        </form>
+      </div>
+
+    </div>
+  </main>
+</div>

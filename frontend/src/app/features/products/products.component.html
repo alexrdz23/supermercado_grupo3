@@ -1,0 +1,100 @@
+<app-navbar></app-navbar>
+
+<div class="d-flex">
+  <app-sidebar></app-sidebar>
+
+  <main class="flex-grow-1 p-4">
+    <div class="container-fluid bg-white p-4 rounded shadow-sm">
+      
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+          <h2 class="fw-bold text-grupo3-verde m-0">Inventario de Productos</h2>
+          <small class="text-muted">Administración integral y stock de mercancía</small>
+        </div>
+        <button (click)="abrirCrear()" class="btn btn-grupo3 fw-bold shadow-sm">
+          <i class="bi bi-plus-circle me-1"></i> Agregar Producto
+        </button>
+      </div>
+
+      <div *ngIf="errorMensaje" class="alert alert-warning alert-dismissible fade show" role="alert">
+        {{ errorMensaje }}
+        <button type="button" class="btn-close" (click)="errorMensaje = null"></button>
+      </div>
+
+      <div *ngIf="mostrarFormulario" class="card bg-light mb-4 border-0 shadow-sm animate__animated animate__fadeIn">
+        <div class="card-header bg-grupo3-amarillo fw-bold text-dark">
+          {{ editandoId ? 'Modificar Registro del Producto' : 'Registrar Nuevo Producto' }}
+        </div>
+        <div class="card-body">
+          <form [formGroup]="productForm" (ngSubmit)="guardar()" class="row g-3">
+            <div class="col-md-3">
+              <label class="form-label small fw-bold">Código SKU</label>
+              <input type="text" formControlName="codigo" class="form-control" placeholder="PROD-01">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label small fw-bold">Descripción / Nombre</label>
+              <input type="text" formControlName="nombre" class="form-control" placeholder="Ej. Jugo de Naranja 1L">
+            </div>
+            <div class="col-md-2">
+              <label class="form-label small fw-bold">Precio Unitario</label>
+              <input type="number" formControlName="precio" class="form-control" step="0.01">
+            </div>
+            <div class="col-md-3">
+              <label class="form-label small fw-bold">Cantidad en Stock</label>
+              <input type="number" formControlName="stock" class="form-control">
+            </div>
+            <div class="col-md-3">
+              <label class="form-label small fw-bold">Proveedor Responsable</label>
+              <select formControlName="id_proveedor" class="form-select">
+                <option *ngFor="let prov of listaProveedores()" [value]="prov.id">
+                  {{ prov.nombre }}
+                </option>
+              </select>
+            </div>
+            <div class="col-12 d-flex justify-content-end gap-2 mt-3">
+              <button type="button" class="btn btn-secondary btn-sm px-3" (click)="mostrarFormulario = false">Cancelar</button>
+              <button type="submit" [disabled]="productForm.invalid" class="btn btn-grupo3 btn-sm px-4 fw-bold">Guardar Cambios</button>
+            </div>
+
+      <div class="table-responsive">
+        <table class="table table-hover align-middle">
+          <thead class="table-light border-bottom">
+            <tr>
+              <th class="py-3">Código</th>
+              <th class="py-3">Descripción</th>
+              <th class="py-3 text-end">Precio</th>
+              <th class="py-3 text-center">Stock</th>
+              <th class="py-3 text-center">Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let p of productos()">
+              <td class="fw-bold text-secondary">{{ p.codigo }}</td>
+              <td>{{ p.nombre }}</td>
+              <td class="text-end fw-semibold">L. {{ p.precio | number:'1.2-2' }}</td>
+              <td class="text-center">
+                <span class="badge px-3 py-2" [ngClass]="p.stock > 10 ? 'bg-success-subtle text-success' : 'bg-danger-subtle text-danger'">
+                  {{ p.stock }} uds
+                </span>
+              </td>
+              <td class="text-center">
+                <div class="btn-group btn-group-sm">
+                  <button (click)="abrirEditar(p)" class="btn btn-outline-primary" title="Editar">
+                    Editar
+                  </button>
+                  <button *ngIf="p.id" (click)="eliminar(p.id)" class="btn btn-outline-danger" title="Eliminar">
+                    Eliminar
+                  </button>
+                </div>
+              </td>
+            </tr>
+            <tr *ngIf="productos().length === 0">
+              <td colspan="5" class="text-center py-4 text-muted">
+                No hay productos registrados en el inventario o el servidor está apagado.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </form>
+</div>
